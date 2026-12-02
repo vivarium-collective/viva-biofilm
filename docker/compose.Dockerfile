@@ -18,8 +18,8 @@ FROM ${PYTHON_IMAGE} AS build
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
     && rm -rf /var/lib/apt/lists/*
 # viva-biofilm's engine is a Rust crate (crates/) that maturin builds into the wheel, so the build needs a Rust
-# toolchain. Debian bookworm's cargo (1.63) cannot read Cargo.lock version 4 (cargo 1.78 and later): the official Rust
-# image's toolchain instead, in the build stage only.
+# toolchain. Debian bookworm's (rustc 1.63, cargo 0.66) cannot read Cargo.lock version 4, which needs cargo 1.78 or
+# later: the official Rust image's toolchain instead, in the build stage only.
 COPY --from=rust:1.91.1-slim-bookworm /usr/local/rustup /usr/local/rustup
 COPY --from=rust:1.91.1-slim-bookworm /usr/local/cargo /usr/local/cargo
 ENV RUSTUP_HOME=/usr/local/rustup \
